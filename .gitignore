@@ -1,0 +1,23 @@
+# Compiled files
+*.exe
+*.out
+*.o
+*.obj
+*.dll
+
+# Build directories
+build/
+bin/
+
+# IDE files
+.vscode/
+.idea/
+.vs/
+
+# Temporary files
+*.tmp
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
