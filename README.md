@@ -26,12 +26,20 @@ For a board with $R \times C$ boxes (i.e., $(R + 1) \times (C + 1)$ dots):
 dots-line-ai/
 ├── include/
 │   ├── move.h          # Move and UndoInfo data structures
-│   └── board.h         # Matrix-based Board class & move generation
+│   ├── board.h         # Matrix-based Board class & move generation
+│   ├── evaluator.h     # Heuristic evaluation & chain detection
+│   └── protocol.h      # Text protocol for the GUI and terminal users
 ├── src/
 │   ├── board.cpp       # Board implementation (makeMove, undoMove, generateMoves, print)
-│   └── main.cpp        # Interactive demo & move generation verification
+│   ├── evaluator.cpp   # Evaluation implementation
+│   ├── protocol.cpp    # Protocol implementation
+│   └── main.cpp        # Demo, or engine protocol with --protocol
 ├── tests/
-│   └── test_board.cpp  # Unit tests for board state, extra turns, undo, and move gen
+│   ├── test_board.cpp  # Unit tests for board state, extra turns, undo, and move gen
+│   ├── test_evaluator.cpp
+│   └── test_protocol.cpp
+├── docs/
+│   └── evaluation_and_protocol.md
 ├── CMakeLists.txt      # CMake build configuration (C++17)
 ├── .gitignore
 └── README.md
@@ -53,10 +61,16 @@ Run the demo executable:
 ./build/dots_line_ai
 ```
 
+Run the engine protocol (see [docs/evaluation_and_protocol.md](docs/evaluation_and_protocol.md)):
+
+```bash
+./build/dots_line_ai --protocol
+```
+
 ### Using `g++` Directly
 
 ```bash
-g++ -std=c++17 -O2 -Wall -Wextra -Iinclude src/board.cpp src/main.cpp -o build/dots_line_ai.exe
+g++ -std=c++17 -O2 -Wall -Wextra -Iinclude src/board.cpp src/evaluator.cpp src/protocol.cpp src/main.cpp -o build/dots_line_ai.exe
 g++ -std=c++17 -O2 -Wall -Wextra -Iinclude src/board.cpp tests/test_board.cpp -o build/test_board.exe
 ```
 
@@ -66,6 +80,8 @@ g++ -std=c++17 -O2 -Wall -Wextra -Iinclude src/board.cpp tests/test_board.cpp -o
 - [x] Matrix-based board representation (`H`, `V`, `B` matrices)
 - [x] Legal move generation & $O(1)$ `makeMove` / `undoMove`
 - [x] Unit tests for board rules, extra turns, and move counts
-- [ ] Heuristic evaluation function (chains, double-crosses, 3-sided boxes)
+- [x] Heuristic evaluation function (3-sided boxes, chains)
+- [x] Engine protocol over stdin/stdout
+- [ ] Double-cross handling in the evaluation
 - [ ] Minimax with Alpha-Beta pruning & iterative deepening
 - [ ] Bitboard representation (v2) & transposition tables
