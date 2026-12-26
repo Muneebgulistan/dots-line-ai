@@ -4,10 +4,13 @@
 *.o
 *.obj
 *.dll
+*.a
+*.lib
 
 # Build directories
 build/
 bin/
+cmake-build-*/
 
 # IDE files
 .vscode/
