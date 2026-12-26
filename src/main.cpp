@@ -1,7 +1,9 @@
 #include "board.h"
+#include "protocol.h"
 
 #include <cstdint>
 #include <iostream>
+#include <string>
 #include <vector>
 
 using dots_line::Board;
@@ -29,7 +31,13 @@ uint64_t perft(Board& board, int depth) {
 
 }  // namespace
 
-int main() {
+int main(int argc, char* argv[]) {
+    if (argc == 2 && std::string(argv[1]) == "--protocol") {
+        dots_line::Protocol protocol;
+        protocol.run(std::cin, std::cout);
+        return 0;
+    }
+
     Board board(2, 2);
     std::cout << "=== Dots and Lines (2x2 Boxes / 3x3 Dots) ===\n";
     std::cout << "Total edges: " << board.totalEdges() << "\n";
