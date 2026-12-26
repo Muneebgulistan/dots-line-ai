@@ -5,9 +5,11 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Core library containing board representation and move generation
+# Core library: board, move generation, evaluation and engine protocol
 add_library(dots_line_core
     src/board.cpp
+    src/evaluator.cpp
+    src/protocol.cpp
 )
 
 target_include_directories(dots_line_core
@@ -33,3 +35,15 @@ add_executable(test_board
 )
 target_link_libraries(test_board PRIVATE dots_line_core)
 add_test(NAME BoardAndMoveGenTests COMMAND test_board)
+
+add_executable(test_evaluator
+    tests/test_evaluator.cpp
+)
+target_link_libraries(test_evaluator PRIVATE dots_line_core)
+add_test(NAME EvaluatorTests COMMAND test_evaluator)
+
+add_executable(test_protocol
+    tests/test_protocol.cpp
+)
+target_link_libraries(test_protocol PRIVATE dots_line_core)
+add_test(NAME ProtocolTests COMMAND test_protocol)
